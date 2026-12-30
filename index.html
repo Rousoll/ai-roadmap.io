@@ -36,6 +36,11 @@
     --biz-dim:#FFEEDD;
     --biz-glow:rgba(249,115,22,0.22);
 
+    --exp:#0B7F74;
+    --exp-2:#119C8E;
+    --exp-dim:#E0F5F2;
+    --exp-glow:rgba(11,127,116,0.20);
+
     --lime:#FDBA74;
     --sky:#3452D9;
 
@@ -157,6 +162,7 @@
   h1.title{font-size:clamp(34px, 6.2vw, 64px); font-weight:800; line-height:1.15; max-width:20ch;}
   h1.title .accent-tech{ color:var(--tech); }
   h1.title .accent-biz{ color:var(--biz); }
+  h1.title .accent-exp{ color:var(--exp); }
   .subhead{margin-top:22px; max-width:60ch; color:var(--muted); font-size:17px;}
 
   .legend{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
@@ -169,6 +175,7 @@
   .dot{width:10px; height:10px; border-radius:50%; flex-shrink:0;}
   .dot.tech{background:var(--tech);}
   .dot.biz{background:var(--biz);}
+  .dot.exp{background:var(--exp);}
 
   .jumpnav{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap;}
   .jumpnav a{
@@ -187,6 +194,7 @@
   .jumpnav a.j-about:hover{border-color:var(--biz); background:var(--biz); color:#fff;}
   .jumpnav a.j-tech:hover{border-color:var(--tech); background:var(--tech); color:#fff;}
   .jumpnav a.j-biz:hover{border-color:var(--biz); background:var(--biz); color:#fff;}
+  .jumpnav a.j-exp:hover{border-color:var(--exp); background:var(--exp); color:#fff;}
 
   /* ABOUT */
   section.about{
@@ -254,6 +262,7 @@
   }
   .track-tech .accent-tag{background:linear-gradient(100deg, var(--tech), var(--tech-2)); color:#fff;}
   .track-biz .accent-tag{background:linear-gradient(100deg, var(--biz), var(--biz-2)); color:#fff;}
+  .track-exp .accent-tag{background:linear-gradient(100deg, var(--exp), var(--exp-2)); color:#fff;}
   .track-desc{color:var(--muted); max-width:62ch; font-size:14.5px; margin-top:6px;}
 
   /* provider filter chips */
@@ -272,6 +281,7 @@
   }
   .track-tech .chip.active{ border-color:var(--tech); background:var(--tech); color:#fff; transform:translateY(-2px); }
   .track-biz .chip.active{ border-color:var(--biz); background:var(--biz); color:#fff; transform:translateY(-2px); }
+  .track-exp .chip.active{ border-color:var(--exp); background:var(--exp); color:#fff; transform:translateY(-2px); }
   .chip:hover{ border-color:var(--text); color:var(--text); transform:translateY(-2px); }
 
   /* STAGE / TIMELINE */
@@ -300,6 +310,7 @@
   }
   .track-tech .stage{--stage-color:var(--tech);}
   .track-biz .stage{--stage-color:var(--biz);}
+  .track-exp .stage{--stage-color:var(--exp);}
 
   .stage-toggle{
     all:unset;
@@ -343,8 +354,12 @@
   .card.hidden-by-filter{ display:none; }
   .track-tech .card:hover{ border-color:var(--tech); box-shadow:6px 6px 0 var(--tech); transform:translate(-3px,-3px); }
   .track-biz .card:hover{ border-color:var(--biz); box-shadow:6px 6px 0 var(--biz); transform:translate(-3px,-3px); }
+  .track-exp .card:hover{ border-color:var(--exp); box-shadow:6px 6px 0 var(--exp); transform:translate(-3px,-3px); }
   html[dir="rtl"] .track-tech .card:hover{ box-shadow:-6px 6px 0 var(--tech); transform:translate(3px,-3px); }
   html[dir="rtl"] .track-biz .card:hover{ box-shadow:-6px 6px 0 var(--biz); transform:translate(3px,-3px); }
+  html[dir="rtl"] .track-exp .card:hover{ box-shadow:-6px 6px 0 var(--exp); transform:translate(3px,-3px); }
+
+  .track-exp .card:only-child{ grid-column:1 / -1; }
 
   .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
   .provider-row{ display:flex; align-items:center; gap:9px; }
@@ -383,6 +398,7 @@
   }
   .track-tech .card .go{ background:linear-gradient(100deg, var(--tech), var(--tech-2)); }
   .track-biz .card .go{ background:linear-gradient(100deg, var(--biz), var(--biz-2)); }
+  .track-exp .card .go{ background:linear-gradient(100deg, var(--exp), var(--exp-2)); }
   .card .go:hover{ transform:scale(1.05) rotate(-1deg); }
   .card .go .arrow{transition:transform .15s ease; display:inline-block;}
   .card .go:hover .arrow{transform:translateX(3px);}
@@ -439,12 +455,12 @@
       <span class="en">AI roadmap</span>
     </div>
     <h1 class="title">
-      <span class="ar">مسارك في الذكاء الاصطناعي، في <span class="accent-tech">التقنية</span> و<span class="accent-biz">الأعمال</span>.</span>
-      <span class="en">Your path into AI, in <span class="accent-tech">tech</span> and <span class="accent-biz">business</span>.</span>
+      <span class="ar">مسارك في الذكاء الاصطناعي، في <span class="accent-tech">التقنية</span> و<span class="accent-biz">الأعمال</span> و<span class="accent-exp">التجربة</span>.</span>
+      <span class="en">Your path into AI, in <span class="accent-tech">tech</span>, <span class="accent-biz">business</span> and <span class="accent-exp">experience</span>.</span>
     </h1>
     <p class="subhead">
-      <span class="ar">خارطة طريق واحدة، مقسّمة إلى مسار تقني ومسار أعمال. كل دورة أدناه مجانية، من منصة موثوقة (إدراك، سطر، جوجل، مايكروسوفت، PMI)، وتمنح شهادة أو شارة يمكن التحقق منها.</span>
-      <span class="en">One roadmap, split into a technical lane and a business lane. Every course below is free, from a legitimate platform (Edraak, Satr, Google, Microsoft, PMI), and issues a certificate or verifiable badge.</span>
+      <span class="ar">خارطة طريق واحدة، مقسّمة إلى مسار تقني ومسار أعمال ومسار تجربة. معظم الدورات أدناه مجانية، والمدفوع منها موضّح على بطاقته. كلها من منصات موثوقة (إدراك، سطر، جوجل، مايكروسوفت، PMI، CDI)، وتمنح شهادة أو شارة يمكن التحقق منها.</span>
+      <span class="en">One roadmap, split into technical, business and experience lanes. Most courses below are free, and paid ones are labelled on their card. Each comes from a legitimate platform (Edraak, Satr, Google, Microsoft, PMI, CDI) and issues a certificate or verifiable badge.</span>
     </p>
 
     <div class="legend">
@@ -456,12 +472,17 @@
         <span class="ar">مسار الأعمال — لمن سيوظّف الذكاء الاصطناعي ويديره</span>
         <span class="en">Business lane — for people who will deploy and manage AI</span>
       </div>
+      <div class="legend-item"><span class="dot exp"></span>
+        <span class="ar">مسار التجربة — لمن سيصمّم تجربة الناس مع الذكاء الاصطناعي</span>
+        <span class="en">Experience lane — for people who will design how others experience AI</span>
+      </div>
     </div>
 
     <nav class="jumpnav">
       <a class="j-about" href="#about"><span class="ar">↓ عني</span><span class="en">↓ About</span></a>
       <a class="j-tech" href="#tech"><span class="ar">↓ المسار التقني</span><span class="en">↓ Tech track</span></a>
       <a class="j-biz" href="#business"><span class="ar">↓ مسار الأعمال</span><span class="en">↓ Business track</span></a>
+      <a class="j-exp" href="#experience"><span class="ar">↓ مسار التجربة</span><span class="en">↓ Experience track</span></a>
     </nav>
   </header>
 
@@ -906,8 +927,8 @@
           </div>
           <h4>PMI-CPMAI™</h4>
           <p class="desc">
-            <span class="ar">الشهادة المصمّمة خصيصًا لإدارة مشاريع الذكاء الاصطناعي من الألف إلى الياء — دورة تحضيرية للامتحان مدتها ٢١ ساعة منظمة حول مراحل CPMAI الست، بالإضافة إلى الامتحان نفسه. هذه هي الشهادة الوحيدة في هذه الخارطة غير المجانية؛ وهي الخطوة المقصودة بعد المقدمة المجانية أعلاه.</span>
-            <span class="en">The purpose-built credential for managing AI projects end to end — a 21-hour exam prep course organized around the six CPMAI phases, plus the certification exam itself. This is the one credential here that isn't free — the deliberate next step after the free intro above.</span>
+            <span class="ar">الشهادة المصمّمة خصيصًا لإدارة مشاريع الذكاء الاصطناعي من الألف إلى الياء — دورة تحضيرية للامتحان مدتها ٢١ ساعة منظمة حول مراحل CPMAI الست، بالإضافة إلى الامتحان نفسه. هذه الشهادة غير مجانية؛ وهي الخطوة المقصودة بعد المقدمة المجانية أعلاه.</span>
+            <span class="en">The purpose-built credential for managing AI projects end to end — a 21-hour exam prep course organized around the six CPMAI phases, plus the certification exam itself. This credential isn't free — it's the deliberate next step after the free intro above.</span>
           </p>
           <div class="meta"><span class="ar">دورة ٢١ ساعة · شهادة بامتحان</span><span class="en">21-hr course · Exam-based certification</span></div>
           <div class="card-actions">
@@ -934,6 +955,54 @@
           <div class="meta"><span class="ar">مسار تعلم ذاتي · امتحان AB-720 / AB-731</span><span class="en">Self-paced learning · Exam AB-720 / AB-731</span></div>
           <div class="card-actions">
             <a class="go" href="https://learn.microsoft.com/en-us/credentials/microsoft-credentials-ai-challenge" target="_blank" rel="noopener"><span class="ar">الذهاب إلى Microsoft Learn</span><span class="en">Go to Microsoft Learn</span> <span class="arrow">←</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ EXPERIENCE TRACK ============ -->
+  <section class="track track-exp" id="experience">
+    <div class="track-head reveal">
+      <div>
+        <h2><span class="ar">مسار التجربة</span><span class="en">Experience track</span></h2>
+        <p class="track-desc">
+          <span class="ar">لمصممي التجربة وفرق المنتجات والخدمات — كيف تصمّم وكيلًا ذكيًا يثق به المستفيد ويعرف حدود صلاحياته.</span>
+          <span class="en">For experience designers and product or service teams — how to design an AI agent that people trust and that knows the limits of its authority.</span>
+        </p>
+      </div>
+      <span class="accent-tag tag-label"><span class="ar">دورة واحدة</span><span class="en">1 course</span></span>
+    </div>
+
+    <!-- Stage 1 -->
+    <div class="stage reveal">
+      <button class="stage-toggle" type="button">
+        <span class="chev">‹</span>
+        <h3><span class="ar">تصميم تجربة الوكلاء</span><span class="en">Agentic experience design</span></h3>
+      </button>
+      <div class="cards">
+
+        <div class="card" data-provider="cdi">
+          <div class="card-top">
+            <div class="provider-row">
+              <span class="provider-logo" style="background:#2B2B3A;">CDI</span>
+              <span class="provider tag-label">Conversation Design Institute</span>
+            </div>
+            <div class="badges">
+              <span class="badge paid tag-label"><span class="ar">اشتراك مدفوع</span><span class="en">Paid subscription</span></span>
+              <span class="badge lang">EN</span>
+            </div>
+          </div>
+          <h4><span class="ar">مقدمة في تصميم تجربة الوكلاء (AXD)</span><span class="en">Introduction to Agentic Experience Design (AXD)</span></h4>
+          <p class="desc">
+            <span class="ar">منهجية من ١٢ خطوة لتصميم وكلاء ذكاء اصطناعي ينفّذون المهام نيابةً عن الناس دون أن يخسروا ثقتهم. تغطي تحديد صلاحيات الوكيل وما يجب ألا يفعله، وكتابة المحادثات النموذجية، واختبار الوكيل، ثم إطلاقه على مراحل. تناسب المستوى المبتدئ والمتوسط، دون متطلبات مسبقة.</span>
+            <span class="en">A 12-step method for designing AI agents that act for people without losing their trust. It covers setting what an agent may and must not do, writing model conversations, testing, and launching in phases. Beginner to intermediate, with no prerequisites.</span>
+          </p>
+          <div class="meta"><span class="ar">٤ ساعات تقريبًا · ١٧ درسًا · شهادة إتمام</span><span class="en">~4 hours · 17 lessons · Certificate of completion</span></div>
+          <div class="card-actions">
+            <a class="go" href="https://www.conversationdesigninstitute.com/courses/introduction-to-agentic-experience-design" target="_blank" rel="noopener"><span class="ar">الذهاب إلى CDI</span><span class="en">Go to CDI</span> <span class="arrow">←</span></a>
           </div>
         </div>
 
